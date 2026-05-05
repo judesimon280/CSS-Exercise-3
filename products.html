@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Product Page</title>
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* LOADING SCREEN */
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #ccc;
+    border-top: 5px solid #00c3ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    width: 100%;
+    background: #222;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav ul li:hover {
+    color: #00c3ff;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    background: linear-gradient(-45deg, #00c3ff, #0072ff, #6a11cb, #2575fc);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% }
+    50% { background-position: 100% }
+    100% { background-position: 0% }
+}
+
+.hero h1 {
+    font-size: 3em;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* PRODUCTS */
+.products {
+    padding: 80px 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    background: #0072ff;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0056cc;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .products {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    nav ul {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>MyShop</h2>
+    <ul>
+        <li>Home</li>
+        <li>Products</li>
+        <li>Contact</li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Welcome to MyShop</h1>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products">
+
+    <!-- 6 CARDS -->
+    <div class="card">
+        <img src="https://www.bing.com/images/search?view=detailV2&ccid=H2fvRBnM&id=FF419D24F2389BEB83EBC125759926A59B17DA81&thid=OIP.H2fvRBnMm5SGXpwhNWD_wQHaJ4&mediaurl=https%3a%2f%2fwww.pngarts.com%2ffiles%2f11%2fDoctor-Strange-PNG-Image-Transparent.png&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.1f67ef4419cc9b94865e9c213560ffc1%3frik%3dgdoXm6UmmXUlwQ%26pid%3dImgRaw%26r%3d0&exph=1024&expw=768&q=dr+strange+png&FORM=IRPRST&ck=B8348E62FC0B8642248959A88DE9A832&selectedIndex=1&itb=1">
+        <div class="card-content">
+            <h3>Product 1</h3>
+            <p>$19.99</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://www.bing.com/images/search?view=detailV2&ccid=AtE%2fEO%2fJ&id=2B5F104C2FB3EC027837E8E309F2D70805206A59&thid=OIP.AtE_EO_JyrUqpDGPIotHuAHaIM&mediaurl=https%3a%2f%2fwww.pngarts.com%2ffiles%2f9%2fMarvel-Black-Panther-PNG-Transparent-Images.png&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.02d13f10efc9cab52aa4318f228b47b8%3frik%3dWWogBQjX8gnj6A%26pid%3dImgRaw%26r%3d0&exph=1966&expw=1778&q=black+panther+png&FORM=IRPRST&ck=38FF590F79E5F613166D4B839238AAD9&selectedIndex=2&itb=1">
+        <div class="card-content">
+            <h3>Product 2</h3>
+            <p>$29.99</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://www.bing.com/images/search?view=detailV2&ccid=KlXnPJQZ&id=6AC62C9724F4506748FFA4BDC6B620CBFE1B116A&thid=OIP.KlXnPJQZzrjM-aqdyYxOdAHaJP&mediaurl=https%3a%2f%2fpngimg.com%2fuploads%2fcaptain_america%2fcaptain_america_PNG22.png&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.2a55e73c9419ceb8ccf9aa9dc98c4e74%3frik%3dahEb%252fssgtsa9pA%26pid%3dImgRaw%26r%3d0&exph=3000&expw=2406&q=captain+america+png&FORM=IRPRST&ck=43E9BBAA46CD2EC5BAB65B32AA9D3FE3&selectedIndex=0&itb=1">
+        <div class="card-content">
+            <h3>Product 3</h3>
+            <p>$15.99</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://www.bing.com/images/search?view=detailV2&ccid=kzbKw73w&id=91802C3EF48FB4B7C64F2E9DE01F0C47F1CF961E&thid=OIP.kzbKw73w0RjfkLwawr8GqAHaHO&mediaurl=https%3a%2f%2fpngimg.com%2fd%2fsuperman_PNG15.png&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.9336cac3bdf0d118df90bc1ac2bf06a8%3frik%3dHpbP8UcMH%252bCdLg%26pid%3dImgRaw%26r%3d0&exph=1707&expw=1750&q=superman+png&FORM=IRPRST&ck=16DA9AFF8F610A4DEE04A63FEDC375BE&selectedIndex=0&itb=1">
+        <div class="card-content">
+            <h3>Product 4</h3>
+            <p>$22.99</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://www.bing.com/images/search?view=detailV2&ccid=lmQBVl80&id=0D29F2AC47F7B82C81C0F501E17AE997887F2295&thid=OIP.lmQBVl80Z3kiNZyt2kQf1AHaK8&mediaurl=https%3a%2f%2fpngimg.com%2fuploads%2fbatman%2fbatman_PNG51.png&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.966401565f34677922359cadda441fd4%3frik%3dlSJ%252fiJfpeuEB9Q%26pid%3dImgRaw%26r%3d0&exph=1600&expw=1082&q=batman+png&FORM=IRPRST&ck=54816900CCAE219026EE150D13942F20&selectedIndex=7&itb=1">
+        <div class="card-content">
+            <h3>Product 5</h3>
+            <p>$18.99</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://www.bing.com/images/search?view=detailV2&ccid=Ec%2fqWDDN&id=BFC404B52240A88BE3BE34F1D648D234C19826CF&thid=OIP.Ec_qWDDNi8HV9x3tVQrrngHaF7&mediaurl=https%3a%2f%2fpngfre.com%2fwp-content%2fuploads%2fhulk-39-1-1536x1230.png&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.11cfea5830cd8bc1d5f71ded550aeb9e%3frik%3dzyaYwTTSSNbxNA%26pid%3dImgRaw%26r%3d0&exph=1230&expw=1536&q=hulk+png&FORM=IRPRST&ck=E9A241ADAD6ED480AC37DBEC609B7623&selectedIndex=1&itb=1">
+        <div class="card-content">
+            <h3>Product 6</h3>
+            <p>$24.99</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+
+</section>
+
+<script>
+// LOADING SCREEN
+window.addEventListener("load", function(){
+    document.getElementById("loader").style.display = "none";
+});
+</script>
+
+</body>
+</html>
